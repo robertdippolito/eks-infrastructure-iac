@@ -7,6 +7,11 @@ jobs:
   deploy:
     name: Deploy k8s‑api‑infrastructure
     runs-on: ubuntu-latest
+    # The AWS role trusts only this environment, which should require approval and allow only main.
+    environment: aws-production
+    permissions:
+      id-token: write
+      contents: read
     env:
       TF_VAR_aws_region: ${{ secrets.AWS_REGION }}
       TF_VAR_environment: ${{ secrets.TF_VAR_ENVIRONMENT }}
@@ -24,17 +29,17 @@ jobs:
       TF_VAR_zone_name: ${{ secrets.TF_VAR_ZONE_NAME }}
       TF_VAR_zone_comment: ${{ secrets.TF_VAR_ZONE_COMMENT }}
       TF_VAR_domain_name: ${{ secrets.TF_VAR_DOMAIN_NAME }}
+      TF_VAR_cluster_admin_user_name: ${{ secrets.TF_VAR_CLUSTER_ADMIN_USER_NAME }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
 
       - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v2
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
-          aws-access-key-id:     ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region:            ${{ secrets.AWS_REGION }}
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ secrets.AWS_REGION }}
 
       - name: Set up Terraform
         uses: hashicorp/setup-terraform@v2

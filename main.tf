@@ -14,6 +14,16 @@ terraform {
   }
 }
 
+data "aws_caller_identity" "current" {}
+
+locals {
+  iam_arn_prefix = "arn:aws:iam::${data.aws_caller_identity.current.account_id}"
+  cluster_admin_arns = toset(concat(
+    [for name in var.cluster_admin_role_names : "${local.iam_arn_prefix}:role/${name}"],
+    var.cluster_admin_user_name == "" ? [] : ["${local.iam_arn_prefix}:user/${var.cluster_admin_user_name}"],
+  ))
+}
+
 provider "helm" {
   kubernetes {
     host                   = data.aws_eks_cluster.cluster.endpoint
@@ -68,6 +78,7 @@ module "eks_cluster" {
   endpoint_public_access  = true
   endpoint_private_access = false
   kubernetes_version      = "1.35"
+  admin_principal_arns    = local.cluster_admin_arns
   tags = {
     Environment = var.environment
     Project     = var.project_name

@@ -29,3 +29,5 @@ external_secrets_policy_description   = "Allows external-secrets to read from AW
 external_secrets_policy_resources     = ["*"]
 external_secrets_policy_arns          = [
 ]
+
+cluster_admin_user_name = "my-iam-user"
