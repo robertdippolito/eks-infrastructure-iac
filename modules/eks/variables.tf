@@ -36,3 +36,8 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "admin_principal_arns" {
+  description = "IAM role and user ARNs that get cluster-admin access."
+  type        = set(string)
+}

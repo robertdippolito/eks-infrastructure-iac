@@ -136,3 +136,15 @@ variable "external_secrets_policy_arns" {
   type        = list(string)
   default     = []
 }
+
+variable "cluster_admin_role_names" {
+  description = "IAM roles that get cluster-admin access. Both are created in bootstrap/github-oidc."
+  type        = list(string)
+  default     = ["eks-infra-github-deploy", "go-crud-api-github-helm"]
+}
+
+variable "cluster_admin_user_name" {
+  description = "IAM user that gets cluster-admin access from a local machine. Leave empty for none."
+  type        = string
+  default     = ""
+}

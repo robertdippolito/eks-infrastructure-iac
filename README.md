@@ -29,8 +29,8 @@ This repository is designed to be spun up with very little additional configurat
 Set up your repo secrets (alternately, you can define these locally)
 |Repo Secret Key|Description|
 |:-|:-|
-|AWS_ACCESS_KEY_ID|AWS Key ID - ensure the role used is scoped appropriately|
-|AWS_SECRET_ACCESS_KEY|AWS Secret Access Key ID - ensure the role used is scoped appropriately|
+|AWS_DEPLOY_ROLE_ARN|Role assumed through GitHub OIDC. Create it with [bootstrap/github-oidc](bootstrap/github-oidc/README.md)|
+|TF_VAR_CLUSTER_ADMIN_USER_NAME|IAM user that needs `kubectl` access from a local machine|
 |AWS_REGION|The region that your profile will assume|
 
 ### Standalone Infrastructure
